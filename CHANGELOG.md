@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added offline Maven, Gradle, and NuGet dependency scanner CLI (`SK008-R01` to `SK008-R08`), JSON/Markdown formatters, Lite/Pro POSIX skill packs, and fixture test suite.
 - Initial project structure from the factory utility template.

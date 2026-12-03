@@ -1,0 +1,17 @@
+plugins {
+    id 'java'
+}
+
+dependencyLocking {
+    activateDependencyLocking()
+}
+
+repositories {
+    maven {
+        url "https://artifacts.internal.example/maven"
+    }
+}
+
+dependencies {
+    implementation 'com.google.guava:guava:33.0.0-jre'
+}
