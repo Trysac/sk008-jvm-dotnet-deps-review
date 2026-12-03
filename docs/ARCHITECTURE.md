@@ -1,31 +1,9 @@
 # Architecture
 
-## Purpose
+The project is composed of five core components:
 
-`io.github.trysac:jvm-dotnet-deps-review` is a small, dependency-free Java library: Review Maven, Gradle and NuGet dependency files offline: floating versions, untrusted or HTTP repositories, typosquatting-like names, missing checksums, license hints. Produces a risk report
-
-## Shape
-
-```text
-caller code --> package io.github.trysac.jvm_dotnet_deps_review (src/main/java)
-                    |
-                    +-- final classes with static, pure functions; no I/O, no global mutable state
-                    +-- package-private helpers (optional)
-```
-
-- **Public API**: every `public` class and member of the package. Package-private classes may
-  change without a major version.
-- **Errors**: invalid input throws an `IllegalArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `@throws`; null arguments throw `NullPointerException`.
-  The library never prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an `InputStream`, a `Reader` or a small
-  interface instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/Check.java` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+- **`Cli`**: Entry point parsing arguments and managing exit codes via standard I/O streams.
+- **`DepsScanner`**: Offline deterministic analyzer implementing recursive directory walks with safety bounds (2 MiB per file, 32 depth limit).
+- **`PopularPackages`**: Catalog of JVM/NuGet dependencies and Levenshtein edit distance logic for typosquatting (`SK008-R04`).
+- **`ReportFormatter`**: Serializer for deterministic JSON and Markdown output.
+- **`Finding`/`Rule`**: Value objects holding scan results, sorted by file path, line number, rule ID, and message.

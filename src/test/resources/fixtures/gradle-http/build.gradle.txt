@@ -1,0 +1,18 @@
+plugins {
+    id 'java'
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+    activateDependencyLocking()
+}
+
+repositories {
+    maven {
+        url "http://repo.maven.apache.org/maven2"
+    }
+}
+
+dependencies {
+    implementation 'com.google.guava:guava:33.0.0-jre'
+}

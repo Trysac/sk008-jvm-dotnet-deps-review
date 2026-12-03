@@ -1,12 +1,12 @@
 package io.github.trysac.jvm_dotnet_deps_review;
 
-/** The input is empty or holds only whitespace. */
-public final class BlankInputException extends IllegalArgumentException {
+/** Thrown when a required text input is empty or contains only whitespace. */
+public final class BlankInputException extends DepsReviewException {
 
   private static final long serialVersionUID = 1L;
 
-  /** Creates the exception with the message {@code input is blank}. */
+  /** Creates a new {@code BlankInputException} with code {@code BLANK_INPUT}. */
   public BlankInputException() {
-    super("input is blank");
+    super("BLANK_INPUT", "input is blank");
   }
 }
