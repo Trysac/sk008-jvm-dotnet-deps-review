@@ -1,6 +1,8 @@
 ---
 name: jvm-dotnet-deps-review
 description: "Review Maven, Gradle and NuGet dependency files offline: floating versions, untrusted or HTTP repositories, typosquatting-like names, missing checksums, license hints. Produces a risk report."
+metadata:
+  version: "1.0.0"
 ---
 
 # jvm-dotnet-deps-review (Lite)
@@ -12,6 +14,14 @@ Offline auditing skill for Maven (`pom.xml`) and Gradle (`build.gradle`, `build.
 - "Review the dependencies in my pom.xml"
 - "Are there floating versions in Gradle?"
 - "Check our JVM manifests for HTTP repositories or SNAPSHOT versions before release"
+
+## When NOT to use
+
+- Go modules: use go-deps-review, which reads go.mod and go.sum.
+- Known vulnerabilities in resolved versions: the review is offline and has no CVE data; run OWASP Dependency-Check, `dotnet list package --vulnerable` or a similar scanner.
+- Transitive dependencies that only appear after resolution: it reads the declared files, not the resolved dependency tree or lockfile graph.
+- Planning a framework upgrade such as Spring Boot 2 to 3 or .NET Framework to .NET 8: use spring-boot-2to3-migration or dotnet-framework-to-net8-migration.
+- Confirming that a package name is real rather than invented by an assistant: use hallucinated-dependency-check.
 
 ## Agent flow
 
